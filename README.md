@@ -74,7 +74,7 @@ Resultado: **19 738 listings limpios** (pérdida del 0,5 %).
 |---|---|
 | Mediana sobre media | El precio medio (103 EUR) está distorsionado por listings premium frente a la mediana real (65 EUR). |
 | Reviews como proxy de demanda | Inside Airbnb no publica datos de ocupación; las reviews son el mejor indicador disponible. |
-| Estimación de ingresos: `precio × reviews_per_month × 6` | Modelo de San Francisco (Inside Airbnb): factor combinado de tasa review-a-reserva (×2) y estancia media (×3 noches). |
+| Estimación de ingresos: `precio × reviews_per_month × 3,5` | Variante conservadora del modelo de San Francisco (Inside Airbnb). El estándar combina tasa review-a-reserva (×2) y estancia media (×3 noches) → factor ×6. Aquí se aplica ×3,5 para reducir el riesgo de sobrestimar ingresos al carecer de datos reales de ocupación. |
 | Score de Inversión normalizado (`MinMaxScaler`) | Combina precio, demanda y ocupación en una métrica única comparable entre barrios. |
 
 ---

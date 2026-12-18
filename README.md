@@ -155,8 +155,7 @@ jupyter lab notebooks/airbnb_barcelona_analysis.ipynb
 
 ## Autora
 
-**Betzabeth Querales** — Estudiante del Máster en Data Analytics, VIU.
-Línea de interés: Data Analytics aplicado a Ciberseguridad Industrial; este proyecto demuestra capacidad de análisis de negocio en dominios distintos.
+**Betzabeth Querales** · Data Quality / Validación de datos · Máster en Data Analytics (VIU) · [LinkedIn](https://www.linkedin.com/in/betzabeth-querales)
 
 ## Licencia
 

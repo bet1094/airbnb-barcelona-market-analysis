@@ -82,7 +82,7 @@ Resultado: **19 738 listings limpios** (pérdida del 0,5 %).
 ## Hallazgos clave
 
 1. **El precio mediano es 65 EUR/noche; la media sube a 103 EUR.** La diferencia del 58 % evidencia el efecto de los listings premium. La mediana es la referencia correcta para fijar precio.
-2. **La ubicación domina al resto de variables.** El barrio más caro (la Dreta de l'Eixample, 120 EUR) cuesta un **700 % más** que el más barato (Can Peguera, 15 EUR).
+2. **El barrio marca grandes diferencias de precio.** El barrio más caro (la Dreta de l'Eixample, 120 EUR) cuesta un **700 % más** que el más barato (Can Peguera, 15 EUR).
 3. **El apartamento entero es el tipo más rentable por noche:** 100 EUR de mediana frente a 42 EUR de la habitación privada (+138 %).
 4. **Precio alto NO implica más reservas.** La correlación precio-reviews es de **−0,024**, prácticamente nula.
 5. **Precio alto NO implica mejor valoración.** La correlación precio-rating es de **−0,038**. La calidad percibida depende de gestión, no de precio.
@@ -100,8 +100,8 @@ Para un anfitrión o inversor nuevo en el mercado Airbnb de Barcelona:
 | Barrio | la Dreta de l'Eixample o la Sagrada Família | Score de Inversión más alto |
 | Tipo de propiedad | Apartamento entero | +138 % vs habitación privada |
 | Precio de lanzamiento | Mediana del barrio | Evita sobreprecio inicial |
-| Política de cancelación | Moderada | Mejor conversión sin historial |
-| Prioridad de gestión | Limpieza y comunicación | Dimensiones con más impacto en rating |
+| Política de cancelación | *Hipótesis:* Moderada | No comprobado: el dataset no tiene datos de conversión |
+| Prioridad de gestión | *Hipótesis:* limpieza y comunicación | No comprobado: no se midió el efecto de cada dimensión sobre el rating |
 | Meta de ingresos | ≈ mediana del barrio top | Estimación conservadora del modelo |
 
 ---
@@ -114,6 +114,8 @@ Para un anfitrión o inversor nuevo en el mercado Airbnb de Barcelona:
 | Sin datos reales de ocupación | Los ingresos son estimaciones del modelo | Calibrar el factor con datos públicos del Ayuntamiento si están disponibles |
 | Reviews como proxy de demanda | Sesgo: ~50 % de huéspedes no deja review | Aplicado el factor de corrección estándar (×2) |
 | Pesos iguales en el Score de Inversión | Decisión metodológica simplificadora | En producción se ajustarían según objetivo (ingreso vs ocupación) |
+| El Score incluye el precio | Favorece a los barrios caros: no es independiente del hallazgo de precio | Calcular el Score sin el precio y comparar |
+| Disponibilidad baja ≠ ocupación | Un calendario bloqueado también da disponibilidad baja | Validar con datos de ocupación reales |
 
 ---
 

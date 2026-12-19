@@ -134,13 +134,14 @@ pip install -r requirements.txt
 
 # 3) Descargar el dataset desde Inside Airbnb
 # http://insideairbnb.com/get-the-data/
-# Colocar el archivo en data/barcelona_listings.csv.zip
+# Guardar el archivo como data/barcelona_listings.csv.zip
 
 # 4) Ejecutar el notebook
 jupyter lab notebooks/airbnb_barcelona_analysis.ipynb
+# Los gráficos se guardan en images/
 ```
 
-> El notebook está preparado para ejecutarse en Google Colab. Para uso local, ajustar la ruta del CSV en la celda de carga.
+> El notebook funciona en local y en Google Colab (en Colab, subir el archivo a `/content/`).
 
 ---
 

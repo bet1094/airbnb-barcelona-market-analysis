@@ -50,7 +50,7 @@ Este análisis persigue convertir **19 738 listings reales** en respuestas concr
 | Tipo | % |
 |---|---:|
 | Entire home/apt | 47,8 % |
-| Private room | 51,1 % |
+| Private room | 51,2 % |
 | Shared room | 1,1 % |
 
 Fuente pública: <http://insideairbnb.com/get-the-data/> · espejo en Kaggle.
@@ -86,7 +86,7 @@ Resultado: **19 738 listings limpios** (pérdida del 0,5 %).
 3. **El apartamento entero es el tipo más rentable por noche:** 100 EUR de mediana frente a 42 EUR de la habitación privada (+138 %).
 4. **Precio alto NO implica más reservas.** La correlación precio-reviews es de **−0,024**, prácticamente nula.
 5. **Precio alto NO implica mejor valoración.** La correlación precio-rating es de **−0,038**. La calidad percibida depende de gestión, no de precio.
-6. **La política Estricta (14 días con periodo de gracia) domina** con más del 50 % de los listings; solo el 24,3 % opta por Flexible.
+6. **La política Estricta (14 días con periodo de gracia) domina** con el 50,2 % de los listings; solo el 24,3 % opta por Flexible.
 7. **Los tres barrios con mejor Score de Inversión** son la Dreta de l'Eixample, la Sagrada Família y la Vila de Gràcia — combinan precio competitivo, demanda real y alta ocupación.
 
 ---
@@ -142,6 +142,10 @@ jupyter lab notebooks/airbnb_barcelona_analysis.ipynb
 ```
 
 > El notebook funciona en local y en Google Colab (en Colab, subir el archivo a `/content/`).
+>
+> **Comprobado (2026-12-19):** ejecutado de principio a fin en local; salen las cifras de este README.
+> Archivo usado: `barcelona_listings.csv.zip`, scrape `20190710134514` de Inside Airbnb,
+> SHA-256 `6751b5c2d77986450c0bf7b34f35bf536700bd281f67e10938b274e079105a58`.
 
 ---
 

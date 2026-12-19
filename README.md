@@ -1,34 +1,36 @@
-# Análisis del Mercado Airbnb en Barcelona
+# Airbnb market in Barcelona: what the listing data can and cannot say
 
-> Proyecto académico · Máster en Data Analytics · **VIU – Universidad Internacional de Valencia** · Abril 2026
+*Where data and metrics mislead: here, the mean price, and an "occupancy" that the data does not measure.*
 
-Análisis exploratorio del mercado de alquileres de corta estancia en Barcelona a partir de datos públicos de **Inside Airbnb** (19 738 listings). El proyecto traduce datos crudos en **insights accionables** para anfitriones e inversores: precio justo de mercado, barrios con mayor potencial de inversión, tipos de propiedad más rentables y dimensiones de calidad que más impactan en la valoración.
+![Median price per night and price by property type](images/01_precio_noche.png)
 
----
+**Question.** For a new host or investor in Barcelona, which neighbourhood, property type
+and price does the data support?
 
-## Tabla de contenido
+**Result.** 19,738 listings (Inside Airbnb, July 2019). The median price is €65 per night;
+the mean (€103) is pulled up by premium listings. Entire homes: median €100, private rooms €42.
+Price barely relates to reviews (r = −0.024) or to rating (r = −0.038).
 
-1. [Contexto y objetivo](#contexto-y-objetivo)
-2. [Preguntas de negocio](#preguntas-de-negocio)
-3. [Datos](#datos)
-4. [Metodología](#metodología)
-5. [Hallazgos clave](#hallazgos-clave)
-6. [Recomendación ejecutiva](#recomendación-ejecutiva)
-7. [Limitaciones](#limitaciones)
-8. [Cómo reproducirlo](#cómo-reproducirlo)
-9. [Referencias](#referencias)
+**Data quality.** Price stored as text ("$130.00"); 20–24 % missing values in fees, reviews and
+ratings; 95 listings above the 99.5th percentile removed. I re-ran the notebook end to end in
+December 2026, and two figures in this README were corrected.
 
----
+**How.** Python, pandas, matplotlib. Notebook: `notebooks/airbnb_barcelona_analysis.ipynb`.
 
-## Contexto y objetivo
-
-Barcelona es uno de los mercados turísticos más activos de Europa y, al mismo tiempo, uno de los más regulados en alojamientos de corta estancia. Decisiones como elegir barrio, tipo de propiedad, precio inicial o política de cancelación tienen un impacto económico directo y son frecuentemente tomadas con intuición en lugar de datos.
-
-Este análisis persigue convertir **19 738 listings reales** en respuestas concretas a las preguntas que se hace un anfitrión nuevo o un inversor: dónde, qué, a qué precio, con qué expectativa de ingreso.
+*Master's course project (VIU, April 2026). Full version in Spanish below.*
 
 ---
 
-## Preguntas de negocio
+# Versión en español
+
+*Dónde engañan los datos y las métricas: aquí, el precio medio y una "ocupación" que los datos no miden.*
+
+Proyecto académico del Máster en Data Analytics (VIU), abril 2026.
+
+## Pregunta de negocio
+
+Un anfitrión o inversor nuevo en Barcelona tiene que decidir dónde, qué tipo de alojamiento
+y a qué precio. ¿Qué respaldan los datos públicos de anuncios?
 
 1. ¿Cuál es el precio típico de un alojamiento en Barcelona?
 2. ¿Qué barrios concentran los precios más altos y más bajos?
@@ -38,9 +40,30 @@ Este análisis persigue convertir **19 738 listings reales** en respuestas concr
 6. ¿Qué política de cancelación predomina y cómo se relaciona con el precio?
 7. ¿En qué dimensiones de calidad destaca el mercado?
 
----
+## Resultado
 
-## Datos
+1. **El precio mediano es 65 EUR/noche; la media sube a 103 EUR.** La diferencia del 58 % evidencia el efecto de los listings premium. La mediana es la referencia correcta para fijar precio.
+2. **El barrio marca grandes diferencias de precio.** El barrio más caro (la Dreta de l'Eixample, 120 EUR) cuesta un **700 % más** que el más barato (Can Peguera, 15 EUR).
+3. **El apartamento entero es el tipo más rentable por noche:** 100 EUR de mediana frente a 42 EUR de la habitación privada (+138 %).
+4. **Precio alto no implica más reviews** (las reviews se usan como aproximación a las reservas). La correlación precio-reviews es de **−0,024**, prácticamente nula.
+5. **Precio alto no implica mejor valoración.** La correlación precio-rating es de **−0,038**.
+6. **La política Estricta (14 días con periodo de gracia) domina** con el 50,2 % de los listings; solo el 24,3 % opta por Flexible.
+7. **Los tres barrios con mejor Score de Inversión** son la Dreta de l'Eixample, la Sagrada Família y la Vila de Gràcia: combinan precio alto, muchas reviews y poca disponibilidad en el calendario (ver las limitaciones del Score).
+
+### Recomendación
+
+Para un anfitrión o inversor nuevo. Las filas marcadas como *hipótesis* o *criterio* no se comprobaron con estos datos.
+
+| Decisión | Recomendación | Respaldo en los datos |
+|---|---|---|
+| Barrio | la Dreta de l'Eixample o la Sagrada Família | Score de Inversión más alto |
+| Tipo de propiedad | Apartamento entero | +138 % vs habitación privada |
+| Precio de lanzamiento | *Criterio:* mediana del barrio | Referencia de mercado; no se midió su efecto en las reservas |
+| Política de cancelación | *Hipótesis:* Moderada | No comprobado: el dataset no tiene datos de conversión |
+| Prioridad de gestión | *Hipótesis:* limpieza y comunicación | No comprobado: no se midió el efecto de cada dimensión sobre el rating |
+| Meta de ingresos | ≈ mediana del barrio top | Estimación conservadora del modelo |
+
+## Cómo lo hice
 
 - **Fuente:** Inside Airbnb · scrape de Barcelona (julio 2019).
 - **Archivo:** `barcelona_listings.csv` (107 columnas, 19 833 listings).
@@ -55,20 +78,7 @@ Este análisis persigue convertir **19 738 listings reales** en respuestas concr
 
 Fuente pública: <http://insideairbnb.com/get-the-data/> · espejo en Kaggle.
 
----
-
-## Metodología
-
-### Limpieza
-
-- Conversión de `price` y `cleaning_fee` de texto (`"$130.00"`) a numérico.
-- Eliminación de listings con precio cero o nulo (inactivos).
-- Filtrado del percentil 99,5 superior para excluir outliers extremos sin recortar el mercado premium legítimo.
-- Imputación de nulos a 0 en `reviews_per_month` y `cleaning_fee` (significado: "sin reviews" / "sin tarifa").
-
-Resultado: **19 738 listings limpios** (pérdida del 0,5 %).
-
-### Decisiones analíticas
+**Decisiones analíticas.**
 
 | Decisión | Razón |
 |---|---|
@@ -77,34 +87,22 @@ Resultado: **19 738 listings limpios** (pérdida del 0,5 %).
 | Estimación de ingresos: `precio × reviews_per_month × 3,5` | Variante conservadora del modelo de San Francisco (Inside Airbnb). El estándar combina tasa review-a-reserva (×2) y estancia media (×3 noches) → factor ×6. Aquí se aplica ×3,5 para reducir el riesgo de sobrestimar ingresos al carecer de datos reales de ocupación. |
 | Score de Inversión normalizado (`MinMaxScaler`) | Combina precio, demanda y ocupación en una métrica única comparable entre barrios. |
 
----
+## Calidad del dato: qué se comprobó
 
-## Hallazgos clave
+| Problema en los datos | Cuánto | Qué se hizo |
+|---|---:|---|
+| Precio guardado como texto (`"$130.00"`) | todas las filas | Convertido a número |
+| Precio por encima del percentil 99,5 (más de 3.000 EUR/noche) | 95 listings | Eliminados |
+| Precio cero o vacío | 0 | Se comprobó; no había |
+| `cleaning_fee` vacío | 20,5 % | Rellenado con 0 ("sin tarifa") |
+| `reviews_per_month` vacío | 23,3 % | Rellenado con 0 ("sin reviews") |
+| Puntuaciones de review vacías | 24,4–24,5 % | Se excluyen al calcular medias |
 
-1. **El precio mediano es 65 EUR/noche; la media sube a 103 EUR.** La diferencia del 58 % evidencia el efecto de los listings premium. La mediana es la referencia correcta para fijar precio.
-2. **El barrio marca grandes diferencias de precio.** El barrio más caro (la Dreta de l'Eixample, 120 EUR) cuesta un **700 % más** que el más barato (Can Peguera, 15 EUR).
-3. **El apartamento entero es el tipo más rentable por noche:** 100 EUR de mediana frente a 42 EUR de la habitación privada (+138 %).
-4. **Precio alto NO implica más reservas.** La correlación precio-reviews es de **−0,024**, prácticamente nula.
-5. **Precio alto NO implica mejor valoración.** La correlación precio-rating es de **−0,038**. La calidad percibida depende de gestión, no de precio.
-6. **La política Estricta (14 días con periodo de gracia) domina** con el 50,2 % de los listings; solo el 24,3 % opta por Flexible.
-7. **Los tres barrios con mejor Score de Inversión** son la Dreta de l'Eixample, la Sagrada Família y la Vila de Gràcia — combinan precio competitivo, demanda real y alta ocupación.
-
----
-
-## Recomendación ejecutiva
-
-Para un anfitrión o inversor nuevo en el mercado Airbnb de Barcelona:
-
-| Decisión | Recomendación basada en datos | Indicador de soporte |
-|---|---|---|
-| Barrio | la Dreta de l'Eixample o la Sagrada Família | Score de Inversión más alto |
-| Tipo de propiedad | Apartamento entero | +138 % vs habitación privada |
-| Precio de lanzamiento | Mediana del barrio | Evita sobreprecio inicial |
-| Política de cancelación | *Hipótesis:* Moderada | No comprobado: el dataset no tiene datos de conversión |
-| Prioridad de gestión | *Hipótesis:* limpieza y comunicación | No comprobado: no se midió el efecto de cada dimensión sobre el rating |
-| Meta de ingresos | ≈ mediana del barrio top | Estimación conservadora del modelo |
-
----
+- **Media frente a mediana.** La media (103 EUR) es un 58 % mayor que la mediana (65 EUR):
+  los anuncios caros la arrastran. Por eso todos los precios se dan en mediana.
+- **Re-ejecución completa (diciembre 2026).** Al volver a ejecutar el notebook con el archivo original,
+  dos cifras de este README no coincidían (habitación privada 51,1 % → 51,2 %; política Estricta
+  "más del 50 %" → 50,2 %). Están corregidas.
 
 ## Limitaciones
 
@@ -116,8 +114,6 @@ Para un anfitrión o inversor nuevo en el mercado Airbnb de Barcelona:
 | Pesos iguales en el Score de Inversión | Decisión metodológica simplificadora | En producción se ajustarían según objetivo (ingreso vs ocupación) |
 | El Score incluye el precio | Favorece a los barrios caros: no es independiente del hallazgo de precio | Calcular el Score sin el precio y comparar |
 | Disponibilidad baja ≠ ocupación | Un calendario bloqueado también da disponibilidad baja | Validar con datos de ocupación reales |
-
----
 
 ## Cómo reproducirlo
 
@@ -147,7 +143,15 @@ jupyter lab notebooks/airbnb_barcelona_analysis.ipynb
 > Archivo usado: `barcelona_listings.csv.zip`, scrape `20190710134514` de Inside Airbnb,
 > SHA-256 `6751b5c2d77986450c0bf7b34f35bf536700bd281f67e10938b274e079105a58`.
 
----
+## Archivos
+
+```
+notebooks/airbnb_barcelona_analysis.ipynb   el análisis completo
+images/                                     gráficos que genera el notebook
+requirements.txt                            dependencias de Python
+```
+
+Los datos no se incluyen: ver *Cómo reproducirlo*.
 
 ## Referencias
 
@@ -156,11 +160,9 @@ jupyter lab notebooks/airbnb_barcelona_analysis.ipynb
 - Wachsmuth, D. & Weisler, A. (2018). *Airbnb and the rent gap: Gentrification through the sharing economy*. Environment and Planning A.
 - Plataforma de datos abiertos del Ajuntament de Barcelona: <https://opendata-ajuntament.barcelona.cat/>
 
----
-
 ## Autora
 
-**Betzabeth Querales** · Data Quality / Validación de datos · Máster en Data Analytics (VIU) · [LinkedIn](https://www.linkedin.com/in/betzabeth-querales)
+Betzabeth Querales · Data Quality / Validación de datos · Máster en Data Analytics (VIU) · [LinkedIn](https://www.linkedin.com/in/betzabeth-querales)
 
 ## Licencia
 

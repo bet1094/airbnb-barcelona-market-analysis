@@ -14,7 +14,8 @@ of the investment score, only la Dreta de l'Eixample stays first in every versio
 
 **Data quality.** Price stored as text ("$130.00"); 20–24 % missing values in fees, reviews and
 ratings; 95 listings above the 99.5th percentile removed. I re-ran the notebook end to end in
-December 2026, and two figures in this README were corrected.
+December 2026, and two figures in this README were corrected. A later Power BI dashboard used
+prices estimated by a model; it is kept here as a data quality case, clearly marked.
 
 **How.** Python, pandas, matplotlib. Notebook: `notebooks/airbnb_barcelona_analysis.ipynb`.
 
@@ -122,6 +123,34 @@ Fuente pública: <http://insideairbnb.com/get-the-data/> · espejo en Kaggle.
   dos cifras de este README no coincidían (habitación privada 51,1 % → 51,2 %; política Estricta
   "más del 50 %" → 50,2 %). Están corregidas.
 
+### Caso: mi dashboard de Power BI usaba precios estimados
+
+En noviembre de 2026 hice un dashboard de Power BI sobre el mismo mercado con datos más recientes
+(Inside Airbnb, diciembre de 2025, 18.086 anuncios) y lo publiqué en LinkedIn.
+
+**El problema.** Ese archivo de Inside Airbnb **no incluye precios**. Lo detecté al construir el dashboard.
+El dashboard usó precios **estimados por un modelo** (el método no está documentado). Todo lo que
+depende del precio, por tanto, no es real.
+
+| Se puede afirmar (no depende del precio) | No se puede afirmar (depende del precio estimado) |
+|---|---|
+| 18.086 anuncios | Precio mediano de 138,45 € |
+| El 13 % de la oferta está en un solo barrio (2.384 anuncios) | Ingresos medios de 563 € frente a una mediana de 108 € |
+| 11 barrios tienen menos de 10 anuncios | Score de inversión (0,66) y ranking de barrios |
+
+**Qué hice.** Añadí una nota de transparencia al post de LinkedIn en lugar de borrarlo, y aquí publico las
+imágenes con una banda roja que lo advierte. La versión corregida está pendiente.
+
+**Lo que aprendí.** Antes de calcular un KPI hay que comprobar que la columna de la que sale existe en la fuente.
+
+<p>
+<img src="powerbi/01_dashboard_power_bi.png" alt="Dashboard de Power BI con aviso de precios estimados" width="100%">
+</p>
+<p>
+<img src="powerbi/02_score_inversion.png" alt="Score de inversión, con aviso de precios estimados" width="49%">
+<img src="powerbi/03_hallazgos.png" alt="Hallazgos, con aviso de precios estimados" width="49%">
+</p>
+
 ## Limitaciones
 
 | Limitación | Impacto | Mitigación |
@@ -165,6 +194,7 @@ jupyter lab notebooks/airbnb_barcelona_analysis.ipynb
 ```
 notebooks/airbnb_barcelona_analysis.ipynb   el análisis completo
 images/                                     gráficos que genera el notebook
+powerbi/                                    imágenes del dashboard de Power BI (precios estimados, marcadas)
 requirements.txt                            dependencias de Python
 ```
 

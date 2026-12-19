@@ -9,7 +9,8 @@ and price does the data support?
 
 **Result.** 19,738 listings (Inside Airbnb, July 2019). The median price is €65 per night;
 the mean (€103) is pulled up by premium listings. Entire homes: median €100, private rooms €42.
-Price barely relates to reviews (r = −0.024) or to rating (r = −0.038).
+Price barely relates to reviews (r = −0.024) or to rating (r = −0.038). In a sensitivity check
+of the investment score, only la Dreta de l'Eixample stays first in every version.
 
 **Data quality.** Price stored as text ("$130.00"); 20–24 % missing values in fees, reviews and
 ratings; 95 listings above the 99.5th percentile removed. I re-ran the notebook end to end in
@@ -48,7 +49,8 @@ y a qué precio. ¿Qué respaldan los datos públicos de anuncios?
 4. **Precio alto no implica más reviews** (las reviews se usan como aproximación a las reservas). La correlación precio-reviews es de **−0,024**, prácticamente nula.
 5. **Precio alto no implica mejor valoración.** La correlación precio-rating es de **−0,038**.
 6. **La política Estricta (14 días con periodo de gracia) domina** con el 50,2 % de los listings; solo el 24,3 % opta por Flexible.
-7. **Los tres barrios con mejor Score de Inversión** son la Dreta de l'Eixample, la Sagrada Família y la Vila de Gràcia: combinan precio alto, muchas reviews y poca disponibilidad en el calendario (ver las limitaciones del Score).
+7. **Los tres barrios con mejor Score de Inversión** son la Dreta de l'Eixample, la Sagrada Família y la Vila de Gràcia: combinan precio alto, muchas reviews y poca disponibilidad en el calendario.
+8. **Solo la Dreta de l'Eixample sale primera en todas las versiones del Score** (ver *Calidad del dato*). La Sagrada Família y la Vila de Gràcia siguen en el top 5 en todas; el Raval y el Poble Sec, no.
 
 ### Recomendación
 
@@ -56,7 +58,7 @@ Para un anfitrión o inversor nuevo. Las filas marcadas como *hipótesis* o *cri
 
 | Decisión | Recomendación | Respaldo en los datos |
 |---|---|---|
-| Barrio | la Dreta de l'Eixample o la Sagrada Família | Score de Inversión más alto |
+| Barrio | la Dreta de l'Eixample; después, la Sagrada Família o la Vila de Gràcia | Primeros en las tres versiones del Score (original, sin precio y con demanda por anuncio) |
 | Tipo de propiedad | Apartamento entero | +138 % vs habitación privada |
 | Precio de lanzamiento | *Criterio:* mediana del barrio | Referencia de mercado; no se midió su efecto en las reservas |
 | Política de cancelación | *Hipótesis:* Moderada | No comprobado: el dataset no tiene datos de conversión |
@@ -100,6 +102,22 @@ Fuente pública: <http://insideairbnb.com/get-the-data/> · espejo en Kaggle.
 
 - **Media frente a mediana.** La media (103 EUR) es un 58 % mayor que la mediana (65 EUR):
   los anuncios caros la arrastran. Por eso todos los precios se dan en mediana.
+- **Sensibilidad del Score de Inversión.** El Score mezcla precio, demanda (reviews totales del barrio)
+  y disponibilidad. Dos de esas señales pueden engañar: el precio favorece a los barrios caros, y las
+  reviews totales crecen con el número de anuncios (correlación 0,98 con el tamaño del barrio).
+  Lo recalculé de dos formas:
+
+| Barrio (top 5 original) | Score original | Sin precio | Con demanda por anuncio |
+|---|---:|---:|---:|
+| la Dreta de l'Eixample | 1 | 1 | 1 |
+| la Sagrada Família | 2 | 4 | 2 |
+| la Vila de Gràcia | 3 | 5 | 5 |
+| el Raval | 4 | 2 | 20 |
+| el Poble Sec | 5 | 3 | 11 |
+
+  Quitar el precio no cambia el top 5. Lo que sí lo cambia es el tamaño: el Raval y el Poble Sec
+  suben por tener muchos anuncios, no por tener más reviews por anuncio.
+
 - **Re-ejecución completa (diciembre 2026).** Al volver a ejecutar el notebook con el archivo original,
   dos cifras de este README no coincidían (habitación privada 51,1 % → 51,2 %; política Estricta
   "más del 50 %" → 50,2 %). Están corregidas.
@@ -112,7 +130,6 @@ Fuente pública: <http://insideairbnb.com/get-the-data/> · espejo en Kaggle.
 | Sin datos reales de ocupación | Los ingresos son estimaciones del modelo | Calibrar el factor con datos públicos del Ayuntamiento si están disponibles |
 | Reviews como proxy de demanda | Sesgo: ~50 % de huéspedes no deja review | Aplicado el factor de corrección estándar (×2) |
 | Pesos iguales en el Score de Inversión | Decisión metodológica simplificadora | En producción se ajustarían según objetivo (ingreso vs ocupación) |
-| El Score incluye el precio | Favorece a los barrios caros: no es independiente del hallazgo de precio | Calcular el Score sin el precio y comparar |
 | Disponibilidad baja ≠ ocupación | Un calendario bloqueado también da disponibilidad baja | Validar con datos de ocupación reales |
 
 ## Cómo reproducirlo

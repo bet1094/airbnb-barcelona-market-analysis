@@ -15,7 +15,7 @@ of the investment score, only la Dreta de l'Eixample stays first in every versio
 **Data quality.** Price stored as text ("$130.00"); 20–24 % missing values in fees, reviews and
 ratings; 95 listings above the 99.5th percentile removed. I re-ran the notebook end to end in
 December 2026, and two figures in this README were corrected. A later Power BI dashboard used
-prices estimated by a model; it is kept here as a data quality case, clearly marked.
+prices estimated by a model; I rebuilt it with real prices and kept both versions as a data quality case.
 
 **How.** Python, pandas, matplotlib. Notebook: `notebooks/airbnb_barcelona_analysis.ipynb`.
 
@@ -130,26 +130,53 @@ En noviembre de 2026 hice un dashboard de Power BI sobre el mismo mercado con da
 
 **El problema.** Ese archivo de Inside Airbnb **no incluye precios**. Lo detecté al construir el dashboard.
 El dashboard usó precios **estimados por un modelo** (el método no está documentado). Todo lo que
-depende del precio, por tanto, no es real.
+depende del precio, por tanto, no era real.
 
-| Se puede afirmar (no depende del precio) | No se puede afirmar (depende del precio estimado) |
+| Se podía afirmar (no depende del precio) | No se podía afirmar (dependía del precio estimado) |
 |---|---|
 | 18.086 anuncios | Precio mediano de 138,45 € |
 | El 13 % de la oferta está en un solo barrio (2.384 anuncios) | Ingresos medios de 563 € frente a una mediana de 108 € |
 | 11 barrios tienen menos de 10 anuncios | Score de inversión (0,66) y ranking de barrios |
 
-**Qué hice.** Añadí una nota de transparencia al post de LinkedIn en lugar de borrarlo, y aquí publico las
-imágenes con una banda roja que lo advierte. La versión corregida está pendiente.
+**Qué hice.**
+1. Añadí una nota de transparencia al post de LinkedIn en lugar de borrarlo.
+2. Rehíce el dashboard con la misma estructura y **precios reales**: los datos de julio de 2019 de este
+   repositorio, con la misma limpieza que el notebook.
+3. Cambié el KPI de ingresos de **media a mediana**: con estos datos la media (434,87 €) es 2,7 veces la mediana.
+4. Usé el **Score corregido** (demanda por anuncio; ver la sensibilidad del Score más arriba).
+5. Comprobé que los KPI del dashboard coinciden con el notebook: 19.738 anuncios, precio mediano 65 €,
+   ingresos (mediana) 162,40 €, mejor score 0,61 (la Dreta de l'Eixample).
 
 **Lo que aprendí.** Antes de calcular un KPI hay que comprobar que la columna de la que sale existe en la fuente.
 
+**Después: dashboard con precios reales (julio 2019)**
+
 <p>
-<img src="powerbi/01_dashboard_power_bi.png" alt="Dashboard de Power BI con aviso de precios estimados" width="100%">
+<img src="powerbi/2019_resumen.png" alt="Dashboard corregido: página Resumen" width="100%">
 </p>
 <p>
-<img src="powerbi/02_score_inversion.png" alt="Score de inversión, con aviso de precios estimados" width="49%">
-<img src="powerbi/03_hallazgos.png" alt="Hallazgos, con aviso de precios estimados" width="49%">
+<img src="powerbi/2019_barrios.png" alt="Dashboard corregido: página Barrios" width="100%">
 </p>
+
+**Antes: versión con precios estimados (diciembre 2025), conservada como registro**
+
+<p>
+<img src="powerbi/2025_precios_estimados/01_dashboard_power_bi.png" alt="Dashboard anterior con aviso de precios estimados" width="100%">
+</p>
+<p>
+<img src="powerbi/2025_precios_estimados/02_score_inversion.png" alt="Score de inversión anterior, con aviso" width="49%">
+<img src="powerbi/2025_precios_estimados/03_hallazgos.png" alt="Hallazgos anteriores, con aviso" width="49%">
+</p>
+
+**Reconstruir el dashboard.**
+
+```bash
+python scripts/export_powerbi.py   # crea data/processed/listings_clean.csv y barrio_stats.csv
+```
+
+Después, abrir `powerbi/DashboardAirbnbBarcelona_2019.pbit` en Power BI Desktop. La plantilla busca los CSV en
+`C:\Users\Usuario\Documents\AirbnbBarcelona\data\processed\`. Si están en otra carpeta, cambiar la ruta en
+*Transformar datos → Configuración de origen de datos*.
 
 ## Limitaciones
 
@@ -194,7 +221,10 @@ jupyter lab notebooks/airbnb_barcelona_analysis.ipynb
 ```
 notebooks/airbnb_barcelona_analysis.ipynb   el análisis completo
 images/                                     gráficos que genera el notebook
-powerbi/                                    imágenes del dashboard de Power BI (precios estimados, marcadas)
+powerbi/DashboardAirbnbBarcelona_2019.pbit  plantilla del dashboard de Power BI (sin datos)
+powerbi/2019_*.png                          capturas del dashboard corregido
+powerbi/2025_precios_estimados/             versión anterior con precios estimados, marcada
+scripts/export_powerbi.py                   genera los dos CSV que lee el dashboard
 requirements.txt                            dependencias de Python
 ```
 
